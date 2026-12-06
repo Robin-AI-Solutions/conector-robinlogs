@@ -1,0 +1,42 @@
+{
+  "id": "robinlogs",
+  "name": "RobinLogs",
+  "version": "1.0.0",
+  "description": "Consulta logs de la laguna de datos RobinLogs y registra veredictos de evaluación para un agente evaluador",
+  "name_en": "RobinLogs",
+  "description_en": "Query logs from the RobinLogs data lake and record evaluation verdicts for an evaluator agent",
+  "icon": "icon.svg",
+  "category": "monitoring",
+  "category_en": "monitoring",
+  "keywords": ["logs", "robinlogs", "monitoreo", "monitoring", "evaluacion", "evaluation", "evaluador", "evaluator", "robin-logger"],
+  "library": {
+    "package": "ruvic-robinlogs-connector",
+    "install": "pip install git+https://github.com/Robin-AI-Solutions/conector-robinlogs.git#subdirectory=lib",
+    "import_name": "ruvic_robinlogs_connector"
+  },
+  "auth_modes": [
+    {
+      "id": "api_key",
+      "label": "API key",
+      "fields": [
+        {"key": "url", "label": "URL del endpoint de logs", "type": "text", "required": true, "placeholder": "https://logs.robin-ai.xyz/api/logs"},
+        {"key": "api_key", "label": "API key", "type": "password", "secret": true, "required": true, "placeholder": "rk_..."}
+      ]
+    },
+    {
+      "id": "jwt",
+      "label": "JWT (Bearer)",
+      "fields": [
+        {"key": "url", "label": "URL del endpoint de logs", "type": "text", "required": true, "placeholder": "https://logs.robin-ai.xyz/api/logs"},
+        {"key": "jwt", "label": "Access token JWT", "type": "password", "secret": true, "required": true}
+      ]
+    }
+  ],
+  "env_prefix": "RUVIC_ROBINLOGS_",
+  "operations": ["logs.list", "evaluation.cases", "evaluation.pending", "evaluation.verdict"],
+  "test_connection": true,
+  "docs": {
+    "skill": "SKILL.md",
+    "permissions_note": "La API key necesita permiso de lectura de logs y de escritura (solo para registrar veredictos)."
+  }
+}
