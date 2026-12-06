@@ -90,3 +90,13 @@ def test_submit_verdict_payload():
     assert "log_id" not in body["data"]
     with pytest.raises(Exception):
         client.submit_verdict(case, score=2, passed=True, evaluator="ev")
+
+
+def test_submit_verdict_includes_scores_map():
+    session = MagicMock()
+    session.request.return_value = MagicMock(status_code=201, json=lambda: {"success": True})
+    client = RobinLogsClient(RobinLogsConfig(base_url="u", api_key="k"), session)
+    case = {"run_id": "r1", "case_id": "a", "component": "rag_answer"}
+    scores = {"correctness": {"score": 0.9, "passed": True, "status": "ok", "note": ""}}
+    client.submit_verdict(case, score=0.9, passed=True, evaluator="ev", scores=scores)
+    assert session.request.call_args.kwargs["json"]["data"]["scores"] == scores

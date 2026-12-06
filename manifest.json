@@ -1,7 +1,7 @@
 {
   "id": "robinlogs",
   "name": "RobinLogs",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Consulta logs de la laguna de datos RobinLogs y registra veredictos de evaluación para un agente evaluador",
   "name_en": "RobinLogs",
   "description_en": "Query logs from the RobinLogs data lake and record evaluation verdicts for an evaluator agent",

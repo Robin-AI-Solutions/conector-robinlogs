@@ -184,6 +184,7 @@ class RobinLogsClient:
         passed: bool,
         evaluator: str,
         reasoning: str | None = None,
+        scores: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Registra el veredicto como nuevo ``case_result`` (mismo run_id y case_id)."""
         if not 0.0 <= float(score) <= 1.0:
@@ -199,6 +200,8 @@ class RobinLogsClient:
         )
         if reasoning:
             data["reasoning"] = reasoning
+        if scores:
+            data["scores"] = scores  # detalle por evaluador: {nombre: {score, passed, status, note}}
         payload = {
             "type": EVAL_TYPE,
             "category": case.get("component") or "unknown",
